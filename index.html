@@ -13313,7 +13313,9 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
   var import_jsx_runtime = __toESM(require_jsx_runtime());
   var nav = [["bracket", "\u0422\u0443\u0440\u043D\u0438\u0440\u043D\u0430\u044F \u0441\u0435\u0442\u043A\u0430", Trophy], ["matches", "\u0421\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430 \u043C\u0430\u0442\u0447\u0435\u0439", Activity], ["stats", "\u041B\u0438\u0447\u043D\u0430\u044F \u0441\u0442\u0430\u0442\u0438\u0441\u0442\u0438\u043A\u0430", ChartNoAxesCombined], ["schedule", "\u0420\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435", CalendarDays], ["teams", "\u041A\u043E\u043C\u0430\u043D\u0434\u044B", Users], ["admin", "\u0423\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u0435", ShieldCheck]];
   var fmt = (n, d = 1) => n === null ? "\u2014" : n.toFixed(d);
-  var time = (date) => date ? new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Almaty", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(date)) : "\u0414\u0430\u0442\u0430 \u0443\u0442\u043E\u0447\u043D\u044F\u0435\u0442\u0441\u044F";
+  var time = (date) => date ? new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(date)) : "\u0414\u0430\u0442\u0430 \u0443\u0442\u043E\u0447\u043D\u044F\u0435\u0442\u0441\u044F";
+  var viewerOffset = () => { const o = -(/* @__PURE__ */ new Date()).getTimezoneOffset(), a = Math.abs(o), h = Math.floor(a / 60), mi = a % 60; return "UTC" + (o >= 0 ? "+" : "\u2212") + h + (mi ? ":" + String(mi).padStart(2, "0") : ""); };
+  var viewerZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } };
   var localDate = (date) => date ? new Date(new Date(date).getTime() + 5 * 36e5).toISOString().slice(0, 16) : "";
   var uid = () => crypto.randomUUID();
   var clone = (v) => JSON.parse(JSON.stringify(v));
@@ -13510,11 +13512,11 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
       const h = import_react4.createElement;
       const nowMs = Date.now() - 3 * 3600 * 1e3;
       const list = data.matches.filter((m) => m.status !== "played" && m.date && !isNaN(Date.parse(m.date)) && Date.parse(m.date) >= nowMs).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)).slice(0, 12);
-      const fD = new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Almaty", weekday: "short", day: "numeric", month: "short" }), fT = new Intl.DateTimeFormat("ru-RU", { timeZone: "Asia/Almaty", hour: "2-digit", minute: "2-digit" });
+      const fD = new Intl.DateTimeFormat("ru-RU", { weekday: "short", day: "numeric", month: "short" }), fT = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" });
       const stage = (m) => m.stage === "group" ? "Группа " + m.group : ROUND_NAMES[data.ties.find((t) => t.id === m.tie)?.round || 0] + " · матч " + m.leg;
       const side = (id, right) => h("span", { className: "up-team" + (right ? " right" : "") }, right ? null : h(Mark, { team: team(id) }), h("strong", null, team(id)?.name || "Определится"), right ? h(Mark, { team: team(id) }) : null);
       return h("section", { className: "panel upcoming" },
-        h("div", { className: "panel-head" }, h("h3", null, "Ближайшие матчи"), h("span", null, list.length ? list.length + " в расписании · время Алматы" : "расписание")),
+        h("div", { className: "panel-head" }, h("h3", null, "Ближайшие матчи"), h("span", null, list.length ? list.length + " в расписании · ваше время (" + viewerOffset() + ")" : "расписание")),
         list.length ? h("div", { className: "table-scroll" }, h("table", { className: "upcoming-table" },
           h("thead", null, h("tr", null, ["Дата", "Время", "Стадия", "Хозяева", "", "Гости"].map((x, i) => h("th", { key: i }, x)))),
           h("tbody", null, list.map((m) => { const [ht, at] = matchTeams(data, m); const d = new Date(m.date); return h("tr", { key: m.id, onClick: () => { setMatchId(m.id); setTab("matches"); } },
@@ -14106,7 +14108,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "form-grid", children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
-              "\u0414\u0430\u0442\u0430 \u0438 \u0432\u0440\u0435\u043C\u044F \xB7 \u0410\u043B\u043C\u0430\u0442\u044B UTC+5",
+              "Дата и время · вводится по Алматы (UTC+5), участники видят в своём часовом поясе",
               /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "datetime-local", value: localDate(m.date), onChange: (e) => patchMatch(m.id, { date: e.target.value ? (/* @__PURE__ */ new Date(e.target.value + ":00+05:00")).toISOString() : "" }) })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
@@ -14158,7 +14160,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "EA FC" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "header-actions", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "timezone", children: "\u0412\u0440\u0435\u043C\u044F \u0410\u043B\u043C\u0430\u0442\u044B \xB7 UTC+5" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "timezone", title: viewerZone(), children: "Ваше время · " + viewerOffset() }),
           admin2 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "button secondary small", onClick: async () => {
             if (dirty && !confirm("\u0412\u044B\u0439\u0442\u0438 \u0438 \u043F\u043E\u0442\u0435\u0440\u044F\u0442\u044C \u043D\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F?")) return;
             await api("logout", {});
