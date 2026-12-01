@@ -36,12 +36,13 @@ nav button.active{background:#2E1215;color:#D9A23F;box-shadow:inset 4px 0 #E5122
 @media(max-width:850px){h1{font-size:22px}.hero h2{font-size:20px}.profile-title h2{font-size:20px}.scoreboard>div>b{font-size:28px}.skill-badge b{font-size:22px}.metric-grid b{font-size:22px}.login-panel h2{font-size:20px}}
 .com-line{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 20px;border-bottom:2px solid var(--line);font-size:12px}.com-line span{color:var(--muted);font-size:9px;letter-spacing:.16em;text-transform:uppercase}.com-line strong{color:var(--gold)}.up-com{color:var(--muted);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis}.com-table{width:100%;border-collapse:collapse}.com-table th{text-align:left}.com-table td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}.com-table td input{width:100%;min-width:120px}.com-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.com-table td.muted{color:var(--muted)}.com-table td.strong{font-weight:700}.com-table td.due{color:var(--gold)}.com-table tr.total td{font-weight:700;border-top:2px solid var(--line)}.com-open{margin-left:6px}.com-table td:nth-child(2) input{width:calc(100% - 24px)}@media(max-width:700px){.upcoming-table th:nth-child(7),.upcoming-table td:nth-child(7){display:none}}
 .crew-row{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:10px;align-items:center;margin-bottom:10px}.crew-row b{font-size:12px}.crew-row small{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:3px}.fin-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}.fin-tile{border:2px solid var(--line);background:var(--panel,#1d0f11);padding:16px}.fin-tile span{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.fin-tile strong{display:block;margin-top:9px;font-size:20px;font-variant-numeric:tabular-nums}.fin-tile.accent{border-color:var(--gold)}.fin-tile.accent strong{color:var(--gold)}.code-box{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-color:var(--gold)!important}.code-box span{display:block;color:var(--muted);font-size:11px}.code-box code{display:block;font-size:26px;letter-spacing:.12em;color:var(--gold);margin:8px 0;user-select:all}.code-box small{color:var(--muted);font-size:11px}.code-actions{display:flex;gap:8px}.code-ok{display:block;color:#7fc08a;font-size:10px;margin-top:3px}.staff-table td select{min-width:150px}.staff-table td:nth-child(3) input{display:block;width:100%;min-width:150px}.staff-table td:nth-child(2) input{width:100%}.staff-table td:first-child input{min-width:150px}.export-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.export-bar span{flex:1 1 260px;font-size:12px;color:var(--muted)}.cab-head h2{margin:8px 0 4px}.cab-head p{margin:0;color:var(--muted);font-size:13px}.cab-sub{margin:30px 0 12px}@media(max-width:900px){.fin-tiles{grid-template-columns:1fr 1fr}.crew-row{grid-template-columns:1fr}}
+.role-checks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;grid-column:1/-1}.role-checks>span{width:100%;font-size:11px;color:var(--muted)}.role-checks label{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:6px;border:2px solid var(--line);padding:7px 10px;font-size:12px;cursor:pointer;user-select:none}.role-checks label.on{border-color:var(--gold);color:var(--gold)}.role-checks input{width:auto!important;min-width:0!important;margin:0;accent-color:#D9A23F}.role-checks.compact{min-width:220px}.role-checks.compact label{padding:4px 7px;font-size:10px}.role-split{display:block;color:var(--muted);font-size:10px;margin-top:3px;white-space:normal}
 th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}th.sorted{color:var(--gold)}
 .upcoming{margin-bottom:24px}.upcoming-table{width:100%;border-collapse:collapse}.upcoming-table th{text-align:left;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border-bottom:2px solid var(--line);white-space:nowrap}.upcoming-table td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap;vertical-align:middle}.upcoming-table tbody tr{cursor:pointer}.upcoming-table tbody tr:hover{background:rgba(217,162,63,.07)}.upcoming-table tbody tr:last-child td{border-bottom:0}.up-date{}.up-time{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}.up-stage{color:var(--muted);font-size:11px}.up-team{display:inline-flex;align-items:center;gap:10px}.up-team.right{justify-content:flex-end}.upcoming-table td:nth-child(6){text-align:right}.up-vs{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.14em}.up-team .mark{width:28px;height:28px;flex:0 0 28px}@media(max-width:700px){.upcoming-table th:nth-child(3),.upcoming-table td:nth-child(3){display:none}.upcoming-table td{padding:10px 8px}.up-team .mark{display:none}}
 
 .nav-short{display:none}
 @media(max-width:760px){
-html,body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%}.app{overflow-x:clip;max-width:100vw}
 *{-webkit-tap-highlight-color:transparent}
 button,a,input,select,textarea,label{touch-action:manipulation}
 input,select,textarea{font-size:16px!important}
@@ -13400,6 +13401,9 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
   ];
   var roleDef = (k) => STAFF_ROLES.find((r) => r.key === k) || STAFF_ROLES[0];
   var roleLabel = (k) => roleDef(k).label;
+  var personRoles = (x) => { const keys = STAFF_ROLES.map((r) => r.key), list = (Array.isArray(x && x.roles) ? x.roles : []).filter((k, i, a) => keys.includes(k) && a.indexOf(k) === i); return list.length ? list : [x && keys.includes(x.role) ? x.role : "commentator"]; };
+  var hasRole = (x, k) => personRoles(x).includes(k);
+  var rolesLabel = (x) => personRoles(x).map(roleLabel).join(" + ");
   function payRole(d, k) {
     const def = roleDef(k), o = d && d.payRoles && d.payRoles[k] || {};
     const rate = Number.isFinite(Number(o.rate)) && o.rate !== null && o.rate !== "" ? Number(o.rate) : def.rate;
@@ -13423,7 +13427,7 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
     return rows;
   }
   function financeSummary(d) {
-    const people = staffList(d).map((x) => ({ x, matches: /* @__PURE__ */ new Set(), upcoming: /* @__PURE__ */ new Set(), shifts: 0, earned: 0 }));
+    const people = staffList(d).map((x) => ({ x, matches: /* @__PURE__ */ new Set(), upcoming: /* @__PURE__ */ new Set(), shifts: 0, earned: 0, byRole: {} }));
     const byId = Object.fromEntries(people.map((p) => [p.x.id, p]));
     const roles = Object.fromEntries(STAFF_ROLES.map((r) => [r.key, { shifts: 0, earned: 0 }]));
     let donations = 0, accrued = 0;
@@ -13435,7 +13439,8 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
         const p = byId[r.staffId];
         if (!p) continue;
         if (r.planned) p.upcoming.add(m.id);
-        else { p.matches.add(m.id); p.shifts++; p.earned += r.amount; roles[r.role].shifts++; roles[r.role].earned += r.amount; }
+        else { p.matches.add(m.id); p.shifts++; p.earned += r.amount; roles[r.role].shifts++; roles[r.role].earned += r.amount; const br = p.byRole[r.role] || (p.byRole[r.role] = { shifts: 0, earned: 0, matches: /* @__PURE__ */ new Set(), upcoming: 0 }); br.shifts++; br.earned += r.amount; br.matches.add(m.id); }
+        if (r.planned) { const br = p.byRole[r.role] || (p.byRole[r.role] = { shifts: 0, earned: 0, matches: /* @__PURE__ */ new Set(), upcoming: 0 }); br.upcoming++; }
       }
       return { m, pay, don, out, rest: don - out };
     });
@@ -13662,7 +13667,7 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
     }
     function exportFinance() {
       const f = financeSummary(data);
-      csvDownload("piala-finance.csv", [["Человек", "Telegram", "Основная роль", "Матчей", "Смен", "Начислено", "Выплачено", "К выплате"], ...f.people.map((p) => [p.x.name, p.x.telegram || "", roleLabel(p.x.role), p.games, p.shifts, Math.round(p.earned * 100) / 100, p.paid, Math.round(p.due * 100) / 100]), [], ["Матч", "Дата (UTC)", "Статус", "Донаты", "Выплаты команде", "Остаток"], ...f.matches.filter((r) => r.don || r.pay.length).map((r) => [matchTitle(r.m) + " · " + matchLabel(r.m), r.m.date || "", r.m.status === "played" ? "Завершён" : "План", r.don, Math.round(r.out * 100) / 100, Math.round(r.rest * 100) / 100])]);
+      csvDownload("piala-finance.csv", [["Человек", "Telegram", "Роли", "Матчей", "Смен", "Начислено", "Выплачено", "К выплате"], ...f.people.map((p) => [p.x.name, p.x.telegram || "", rolesLabel(p.x), p.games, p.shifts, Math.round(p.earned * 100) / 100, p.paid, Math.round(p.due * 100) / 100]), [], ["Матч", "Дата (UTC)", "Статус", "Донаты", "Выплаты команде", "Остаток"], ...f.matches.filter((r) => r.don || r.pay.length).map((r) => [matchTitle(r.m) + " · " + matchLabel(r.m), r.m.date || "", r.m.status === "played" ? "Завершён" : "План", r.don, Math.round(r.out * 100) / 100, Math.round(r.rest * 100) / 100])]);
     }
     const exportBar = (withFinance) => import_react4.createElement("section", { className: "panel form-panel export-bar" },
       import_react4.createElement("span", null, "Скачать данные в таблицах (CSV, открывается в Excel и Google Таблицах):"),
@@ -14113,8 +14118,8 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
         const name = newCom.name.trim();
         if (!name) return setError("Введите имя и фамилию");
         if (list.some((x) => x.name.trim().toLowerCase() === name.toLowerCase())) return setError("Такой человек уже есть");
-        editStaff((st) => st.push({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, telegram: newCom.telegram.trim(), link: newCom.link.trim(), role: newCom.role || "commentator", paid: 0, codeHash: "" }));
-        setNewCom({ name: "", link: "", telegram: "", role: newCom.role });
+        editStaff((st) => st.push({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, telegram: newCom.telegram.trim(), link: newCom.link.trim(), roles: (newCom.roles && newCom.roles.length ? newCom.roles : ["commentator"]), role: (newCom.roles && newCom.roles[0]) || "commentator", paid: 0, codeHash: "" }));
+        setNewCom({ name: "", link: "", telegram: "", roles: newCom.roles });
         setError("");
       };
       const setP = (id, patch) => editStaff((st) => Object.assign(st.find((x) => x.id === id), patch));
@@ -14148,7 +14153,7 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
           h("div", { className: "panel-head", style: { margin: "-20px -20px 16px" } }, h("h3", null, "Добавить человека")),
           h("div", { className: "form-grid" },
             h("label", null, "Имя и фамилия", h("input", { value: newCom.name, placeholder: "Иван Петров", onChange: (e) => setNewCom({ ...newCom, name: e.target.value }), onKeyDown: (e) => e.key === "Enter" && addPerson() })),
-            h("label", null, "Основная роль", h("select", { value: newCom.role || "commentator", onChange: (e) => setNewCom({ ...newCom, role: e.target.value }) }, STAFF_ROLES.map((r) => h("option", { key: r.key, value: r.key }, r.label)))),
+            h("div", { className: "role-checks" }, h("span", null, "Роли (можно несколько)"), STAFF_ROLES.map((r) => { const cur = newCom.roles && newCom.roles.length ? newCom.roles : ["commentator"], on = cur.includes(r.key); return h("label", { key: r.key, className: on ? "on" : "" }, h("input", { type: "checkbox", checked: on, onChange: () => { const next = on ? cur.filter((k) => k !== r.key) : [...cur, r.key]; setNewCom({ ...newCom, roles: next.length ? next : cur }); } }), r.label); })),
             h("label", null, "Telegram", h("input", { value: newCom.telegram || "", placeholder: "@nick", onChange: (e) => setNewCom({ ...newCom, telegram: e.target.value }) })),
             h("label", null, "Ссылка на профиль", h("input", { value: newCom.link, placeholder: "https://…", onChange: (e) => setNewCom({ ...newCom, link: e.target.value }), onKeyDown: (e) => e.key === "Enter" && addPerson() }))),
           h("button", { className: "button", onClick: addPerson }, "Добавить")),
@@ -14158,13 +14163,13 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
         h("section", { className: "panel" },
           h("div", { className: "panel-head" }, h("h3", null, "Команда организаторов и выплаты"), h("span", null, list.length + " чел.")),
           list.length ? h("div", { className: "table-scroll" }, h("table", { className: "com-table staff-table" },
-            h("thead", null, h("tr", null, ["Имя и фамилия", "Роль", "Telegram / профиль", "Матчей", "Смен", "План", "Начислено", "Выплачено", "К выплате", "Код входа", ""].map((x, i) => h("th", { key: i }, x)))),
+            h("thead", null, h("tr", null, ["Имя и фамилия", "Роли", "Telegram / профиль", "Матчей", "Смен", "План", "Начислено", "Выплачено", "К выплате", "Код входа", ""].map((x, i) => h("th", { key: i }, x)))),
             h("tbody", null, f.people.map((p) => h("tr", { key: p.x.id },
               h("td", null, h("input", { value: p.x.name, onChange: (e) => setP(p.x.id, { name: e.target.value }) })),
-              h("td", null, h("select", { value: p.x.role || "commentator", onChange: (e) => setP(p.x.id, { role: e.target.value }) }, STAFF_ROLES.map((r) => h("option", { key: r.key, value: r.key }, r.label)))),
+              h("td", null, h("div", { className: "role-checks compact" }, STAFF_ROLES.map((r) => { const cur = personRoles(p.x), on = cur.includes(r.key); return h("label", { key: r.key, className: on ? "on" : "", title: on && cur.length === 1 ? "Хотя бы одна роль должна остаться" : "" }, h("input", { type: "checkbox", checked: on, onChange: () => { const next = on ? cur.filter((k) => k !== r.key) : STAFF_ROLES.map((x) => x.key).filter((k) => k === r.key || cur.includes(k)); if (next.length) setP(p.x.id, { roles: next, role: next[0] }); } }), r.label); }))),
               h("td", null, h("input", { value: p.x.telegram || "", placeholder: "@nick", onChange: (e) => setP(p.x.id, { telegram: e.target.value }) }), h("input", { value: p.x.link || "", placeholder: "ссылка", style: { marginTop: 4 }, onChange: (e) => setP(p.x.id, { link: e.target.value }) })),
               h("td", { className: "num" }, p.games), h("td", { className: "num" }, p.shifts), h("td", { className: "num muted" }, p.upcomingCount || "—"),
-              h("td", { className: "num" }, money(p.earned)),
+              h("td", { className: "num" }, money(p.earned), Object.keys(p.byRole).length > 1 ? h("small", { className: "role-split" }, Object.entries(p.byRole).filter(([, v]) => v.earned || v.shifts).map(([k, v]) => roleLabel(k).split(" ")[0] + ": " + money(v.earned)).join(" · ")) : null),
               h("td", null, h("input", { type: "number", min: 0, value: p.x.paid || 0, style: { width: 100 }, onChange: (e) => setP(p.x.id, { paid: Math.max(0, Number(e.target.value) || 0) }) })),
               h("td", { className: "num strong" + (p.due > 0.009 ? " due" : "") }, money(p.due)),
               h("td", null, h("button", { className: "text-button", onClick: () => genCode(p.x) }, p.x.codeHash ? "Новый код" : "Создать код"), p.x.codeHash ? h("small", { className: "code-ok" }, "✓ есть") : null),
@@ -14191,10 +14196,17 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
       const roles = (x) => x.pay.map((r) => roleLabel(r.role) + " · " + (Math.round(r.rate * 100) / 100) + "%").join(", ");
       const mates = (x) => STAFF_ROLES.flatMap((r) => crewOf(data, x.m, r.key).filter((id) => id !== me.id).map((id) => person(id)?.name)).filter(Boolean).join(", ") || "—";
       const tile = (label, value, accent) => h("div", { className: "fin-tile" + (accent ? " accent" : "") }, h("span", null, label), h("strong", null, value));
-      const pr = payRole(data, me.role);
+      const myRoles = [...new Set([...personRoles(me), ...Object.keys(mine?.byRole || {})])];
+      const rateText = (k) => { const pr = payRole(data, k); return pr.rate + "%" + (pr.split === "each" ? " каждому" : ", делится между работавшими"); };
       return h(import_react4.Fragment, null,
         h("section", { className: "panel form-panel cab-head" },
-          h("div", null, h("span", { className: "eyebrow" }, "ЛИЧНЫЙ КАБИНЕТ"), h("h2", null, me.name), h("p", null, roleLabel(me.role) + " · ставка " + pr.rate + "% от донатов матча" + (pr.split === "each" ? " каждому" : ", делится поровну между работавшими")))),
+          h("div", null, h("span", { className: "eyebrow" }, "ЛИЧНЫЙ КАБИНЕТ"), h("h2", null, me.name), h("p", null, myRoles.map((k) => roleLabel(k) + " · " + rateText(k)).join("   |   ") + " — от донатов матча"))),
+        myRoles.length > 1 && h("section", { className: "panel" },
+          h("div", { className: "panel-head" }, h("h3", null, "Работа и выплаты по ролям"), h("span", null, myRoles.length + " роли")),
+          h("div", { className: "table-scroll" }, h("table", { className: "com-table" },
+            h("thead", null, h("tr", null, ["Роль", "Ставка", "Отработано матчей", "Предстоит", "Заработано"].map((x, i) => h("th", { key: i }, x)))),
+            h("tbody", null, myRoles.map((k) => { const br = mine?.byRole?.[k]; return h("tr", { key: k }, h("td", null, h("strong", null, roleLabel(k))), h("td", null, rateText(k)), h("td", { className: "num" }, br ? br.matches.size : 0), h("td", { className: "num muted" }, br?.upcoming || "—"), h("td", { className: "num strong due" }, money(br?.earned))); }),
+              h("tr", { className: "total" }, h("td", null, "Итого"), h("td"), h("td", { className: "num" }, mine?.games || 0), h("td", { className: "num" }, upcoming.length || "—"), h("td", { className: "num strong" }, money(mine?.earned))))))),
         h("div", { className: "fin-tiles" }, tile("Отработано матчей", mine?.games || 0), tile("Предстоит", upcoming.length), tile("Заработано", money(mine?.earned)), tile("Выплачено", money(mine?.paid)), tile("К выплате", money(mine?.due), true)),
         h("section", { className: "panel" },
           h("div", { className: "panel-head" }, h("h3", null, "Предстоящие матчи"), h("span", null, "здесь нужно работать · ваше время (" + viewerOffset() + ")")),
@@ -14420,10 +14432,10 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
               h("b", null, r.label, h("small", null, pr.rate + "% " + (pr.split === "each" ? "каждому" : "на всех"))),
               Array.from({ length: r.max }, (_, i) => h("select", { key: i, value: ids[i] || "", disabled: i > 0 && !ids[i - 1], onChange: (e) => setCrew(r.key, i, e.target.value) },
                 h("option", { value: "" }, "— нет —"),
-                [...list].sort((a, b) => (b.role === r.key) - (a.role === r.key) || a.name.localeCompare(b.name)).map((x) => h("option", { key: x.id, value: x.id, disabled: ids.includes(x.id) && ids[i] !== x.id }, x.name + (x.role !== r.key ? " (" + roleLabel(x.role) + ")" : "")))))); }),
+                [...list].sort((a, b) => hasRole(b, r.key) - hasRole(a, r.key) || a.name.localeCompare(b.name)).map((x) => h("option", { key: x.id, value: x.id, disabled: ids.includes(x.id) && ids[i] !== x.id }, x.name + (!hasRole(x, r.key) ? " (" + rolesLabel(x) + ")" : "")))))); }),
             h("div", { className: "form-grid", style: { marginTop: 14 } },
               h("label", null, "Получено донатов за матч, " + currency(), h("input", { type: "number", min: 0, step: 1, value: m.donations ?? "", onChange: (e) => patchMatch(m.id, { donations: e.target.value === "" ? null : Math.max(0, Number(e.target.value)) }) }))),
-            h("p", { className: "note" }, d ? (m.status === "played" ? "Начислено команде: " : "Будет начислено после завершения матча: ") + money(out) + " — " + pay.map((r) => (person(r.staffId)?.name || "?") + " " + money(r.planned ? d * r.rate / 100 : r.amount)).join(", ") + ". Остаток: " + money(d - out) + "." + (out > d ? " ⚠ Выплаты больше донатов — проверьте ставки." : "") : "Введите сумму донатов — выплаты посчитаются по ставкам ролей. Деньги начисляются, когда матч отмечен «Завершён»."));
+            h("p", { className: "note" }, d ? (m.status === "played" ? "Начислено команде: " : "Будет начислено после завершения матча: ") + money(out) + " — " + pay.map((r) => (person(r.staffId)?.name || "?") + " (" + roleLabel(r.role).split(" ")[0].toLowerCase() + ") " + money(r.planned ? d * r.rate / 100 : r.amount)).join(", ") + ". Остаток: " + money(d - out) + "." + (out > d ? " ⚠ Выплаты больше донатов — проверьте ставки." : "") : "Введите сумму донатов — выплаты посчитаются по ставкам ролей. Деньги начисляются, когда матч отмечен «Завершён»."));
         })(),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel two-columns", children: [
           lineRows("home", th),
@@ -14875,7 +14887,7 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
         let role = admin ? "admin" : null, staffId = "";
         if (!admin && session) {
           const me = findStaff(st.data, session.hash);
-          if (me) { role = me.role || "commentator"; staffId = me.id; } else { session = null; try { localStorage.removeItem(SESSION_KEY); } catch {} }
+          if (me) { role = hasRole(me, "analyst") ? "analyst" : personRoles(me)[0]; staffId = me.id; } else { session = null; try { localStorage.removeItem(SESSION_KEY); } catch {} }
         }
         return response({ ...st, admin, role, staffId });
       }
@@ -14899,11 +14911,11 @@ main{padding:16px 12px calc(86px + env(safe-area-inset-bottom))!important}
         admin = false;
         session = { staffId: me.id, hash: staffHash };
         try { localStorage.setItem(SESSION_KEY, staffHash); } catch {}
-        return response({ ok: true, role: me.role });
+        return response({ ok: true, role: hasRole(me, "analyst") ? "analyst" : personRoles(me)[0] });
       }
       if (!admin && url === "/api/save" && session) {
         const cur = await read(), me = findStaff(cur.data, session.hash);
-        if (!me || me.role !== "analyst") return response({ error: "Сохранять изменения может только аналитик или организатор" }, 403);
+        if (!me || !hasRole(me, "analyst")) return response({ error: "Сохранять изменения может только аналитик или организатор" }, 403);
         const body = JSON.parse(options.body), merged = copy(cur.data), mine = new Map(body.data.matches.map((m) => [m.id, m]));
         merged.matches = merged.matches.map((m) => { const x = mine.get(m.id); return x ? { ...x, donations: m.donations ?? null, crew: m.crew, commentators: m.commentators } : m; });
         const error = validate(merged);
