@@ -13335,8 +13335,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
   var STAFF_ROLES = [
     { key: "commentator", label: "Комментатор", rate: 20, split: "each", max: 3 },
     { key: "analyst", label: "Статистика / аналитик", rate: 10, split: "each", max: 2 },
-    { key: "producer", label: "Стрим-продюсер", rate: 15, split: "shared", max: 2 },
-    { key: "chief", label: "Главный", rate: 0, split: "shared", max: 1 }
+    { key: "producer", label: "Стрим-продюсер", rate: 15, split: "shared", max: 2 }
   ];
   var roleDef = (k) => STAFF_ROLES.find((r) => r.key === k) || STAFF_ROLES[0];
   var roleLabel = (k) => roleDef(k).label;
@@ -13582,7 +13581,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
     ] }) });
     const staff = () => staffList(data);
     const person = (id) => staff().find((x) => x.id === id);
-    const currency = () => data.currency || "₸";
+    const currency = () => !data.currency || data.currency === "₸" ? "₽" : data.currency;
     const money = (v) => (Math.round((Number(v) || 0) * 100) / 100).toLocaleString("ru-RU") + " " + currency();
     const matchComs = (m) => crewOf(data, m, "commentator").map(person).filter(Boolean);
     const comNames = (m) => matchComs(m).map((c) => c.name).join(", ");
@@ -14083,7 +14082,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
               h("td", null, h("input", { type: "number", min: 0, max: 100, step: 0.5, value: pr.rate, style: { width: 90 }, onChange: (e) => setRate(r.key, { rate: Math.min(100, Math.max(0, Number(e.target.value) || 0)) }) })),
               h("td", null, h("select", { value: pr.split, onChange: (e) => setRate(r.key, { split: e.target.value }) }, h("option", { value: "each" }, "каждому человеку"), h("option", { value: "shared" }, "делится поровну"))),
               h("td", { className: "num" }, r.max), h("td", { className: "num" }, f.roles[r.key].shifts), h("td", { className: "num" }, money(f.roles[r.key].earned))); })))),
-          h("div", { className: "form-grid", style: { padding: "0 20px 18px" } }, h("label", null, "Валюта", h("input", { value: currency(), maxLength: 6, onChange: (e) => change((d) => { d.currency = e.target.value.trim() || "₸"; }) })))),
+          h("div", { className: "form-grid", style: { padding: "0 20px 18px" } }, h("label", null, "Валюта", h("input", { value: currency(), maxLength: 6, onChange: (e) => change((d) => { d.currency = e.target.value.trim() || "₽"; }) })))),
         h("section", { className: "panel form-panel" },
           h("div", { className: "panel-head", style: { margin: "-20px -20px 16px" } }, h("h3", null, "Добавить человека")),
           h("div", { className: "form-grid" },
@@ -14123,7 +14122,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
     }
     function staffCabinet() {
       const h = import_react4.createElement, me = person(staffId);
-      if (!me) return h("div", { className: "empty" }, "Профиль не найден. Обратитесь к главному организатору.");
+      if (!me) return h("div", { className: "empty" }, "Профиль не найден. Обратитесь к организатору.");
       const f = financeSummary(data), mine = f.people.find((p) => p.x.id === me.id);
       const myMatches = data.matches.map((m) => ({ m, pay: matchPay(data, m).filter((r) => r.staffId === me.id) })).filter((x) => x.pay.length);
       const upcoming = myMatches.filter((x) => x.m.status !== "played").sort((a, b) => (Date.parse(a.m.date) || 9e15) - (Date.parse(b.m.date) || 9e15));
@@ -14354,7 +14353,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
             patchMatch(m.id, { crew, commentators: void 0 });
           };
           return h("section", { className: "panel form-panel" },
-            h("div", { className: "panel-head", style: { margin: "-20px -20px 16px" } }, h("h3", null, "Команда матча и донаты"), h("span", null, "видно только главному организатору")),
+            h("div", { className: "panel-head", style: { margin: "-20px -20px 16px" } }, h("h3", null, "Команда матча и донаты"), h("span", null, "видно только организатору")),
             list.length ? null : h("p", { className: "note" }, "Сначала добавьте людей во вкладке «Команда и деньги»."),
             STAFF_ROLES.map((r) => { const ids = crewOf(data, m, r.key), pr = payRole(data, r.key); return h("div", { key: r.key, className: "crew-row" },
               h("b", null, r.label, h("small", null, pr.rate + "% " + (pr.split === "each" ? "каждому" : "на всех"))),
@@ -14842,7 +14841,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
       }
       if (!admin && url === "/api/save" && session) {
         const cur = await read(), me = findStaff(cur.data, session.hash);
-        if (!me || me.role !== "analyst") return response({ error: "Сохранять изменения может только аналитик или главный организатор" }, 403);
+        if (!me || me.role !== "analyst") return response({ error: "Сохранять изменения может только аналитик или организатор" }, 403);
         const body = JSON.parse(options.body), merged = copy(cur.data), mine = new Map(body.data.matches.map((m) => [m.id, m]));
         merged.matches = merged.matches.map((m) => { const x = mine.get(m.id); return x ? { ...x, donations: m.donations ?? null, crew: m.crew, commentators: m.commentators } : m; });
         const error = validate(merged);
