@@ -32,6 +32,8 @@ nav button.active{background:#2E1215;color:#D9A23F;box-shadow:inset 4px 0 #E5122
 .team-card>.mark:not(.avatar):has(img) img,.scoreboard .mark:not(.avatar):has(img) img{max-width:150px;border-width:2px}
 .profile-images>.mark:first-child:not(.avatar):has(img) img{max-width:200px;border-width:2px}
 @media(max-width:850px){h1{font-size:22px}.hero h2{font-size:20px}.profile-title h2{font-size:20px}.scoreboard>div>b{font-size:28px}.skill-badge b{font-size:22px}.metric-grid b{font-size:22px}.login-panel h2{font-size:20px}}
+.com-line{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 20px;border-bottom:2px solid var(--line);font-size:12px}.com-line span{color:var(--muted);font-size:9px;letter-spacing:.16em;text-transform:uppercase}.com-line strong{color:var(--gold)}.up-com{color:var(--muted);font-size:11px;max-width:220px;overflow:hidden;text-overflow:ellipsis}.com-table{width:100%;border-collapse:collapse}.com-table th{text-align:left}.com-table td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:middle}.com-table td input{width:100%;min-width:120px}.com-table td.num{white-space:nowrap;font-variant-numeric:tabular-nums}.com-table td.muted{color:var(--muted)}.com-table td.strong{font-weight:700}.com-table td.due{color:var(--gold)}.com-table tr.total td{font-weight:700;border-top:2px solid var(--line)}.com-open{margin-left:6px}.com-table td:nth-child(2) input{width:calc(100% - 24px)}@media(max-width:700px){.upcoming-table th:nth-child(7),.upcoming-table td:nth-child(7){display:none}}
+.crew-row{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:10px;align-items:center;margin-bottom:10px}.crew-row b{font-size:12px}.crew-row small{display:block;color:var(--muted);font-weight:400;font-size:10px;margin-top:3px}.fin-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}.fin-tile{border:2px solid var(--line);background:var(--panel,#1d0f11);padding:16px}.fin-tile span{display:block;color:var(--muted);font-size:9px;letter-spacing:.14em;text-transform:uppercase}.fin-tile strong{display:block;margin-top:9px;font-size:20px;font-variant-numeric:tabular-nums}.fin-tile.accent{border-color:var(--gold)}.fin-tile.accent strong{color:var(--gold)}.code-box{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-color:var(--gold)!important}.code-box span{display:block;color:var(--muted);font-size:11px}.code-box code{display:block;font-size:26px;letter-spacing:.12em;color:var(--gold);margin:8px 0;user-select:all}.code-box small{color:var(--muted);font-size:11px}.code-actions{display:flex;gap:8px}.code-ok{display:block;color:#7fc08a;font-size:10px;margin-top:3px}.staff-table td select{min-width:150px}.staff-table td:nth-child(3) input{display:block;width:100%;min-width:150px}.staff-table td:nth-child(2) input{width:100%}.staff-table td:first-child input{min-width:150px}.export-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.export-bar span{flex:1 1 260px;font-size:12px;color:var(--muted)}.cab-head h2{margin:8px 0 4px}.cab-head p{margin:0;color:var(--muted);font-size:13px}.cab-sub{margin:30px 0 12px}@media(max-width:900px){.fin-tiles{grid-template-columns:1fr 1fr}.crew-row{grid-template-columns:1fr}}
 th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}th.sorted{color:var(--gold)}
 .upcoming{margin-bottom:24px}.upcoming-table{width:100%;border-collapse:collapse}.upcoming-table th{text-align:left;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:12px 16px;border-bottom:2px solid var(--line);white-space:nowrap}.upcoming-table td{padding:11px 16px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap;vertical-align:middle}.upcoming-table tbody tr{cursor:pointer}.upcoming-table tbody tr:hover{background:rgba(217,162,63,.07)}.upcoming-table tbody tr:last-child td{border-bottom:0}.up-date{}.up-time{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}.up-stage{color:var(--muted);font-size:11px}.up-team{display:inline-flex;align-items:center;gap:10px}.up-team.right{justify-content:flex-end}.upcoming-table td:nth-child(6){text-align:right}.up-vs{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.14em}.up-team .mark{width:28px;height:28px;flex:0 0 28px}@media(max-width:700px){.upcoming-table th:nth-child(3),.upcoming-table td:nth-child(3){display:none}.upcoming-table td{padding:10px 8px}.up-team .mark{display:none}}
 </style>
@@ -13330,6 +13332,72 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
     const url = avatar ? team?.avatar : team?.logo;
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mark " + (avatar ? "avatar" : ""), children: url ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: url, alt: team?.name || "\u041A\u043E\u043C\u0430\u043D\u0434\u0430" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: team?.name.slice(0, 2).toUpperCase() || "?" }) });
   }
+  var STAFF_ROLES = [
+    { key: "commentator", label: "Комментатор", rate: 20, split: "each", max: 3 },
+    { key: "analyst", label: "Статистика / аналитик", rate: 10, split: "each", max: 2 },
+    { key: "producer", label: "Стрим-продюсер", rate: 15, split: "shared", max: 2 },
+    { key: "chief", label: "Главный", rate: 0, split: "shared", max: 1 }
+  ];
+  var roleDef = (k) => STAFF_ROLES.find((r) => r.key === k) || STAFF_ROLES[0];
+  var roleLabel = (k) => roleDef(k).label;
+  function payRole(d, k) {
+    const def = roleDef(k), o = d && d.payRoles && d.payRoles[k] || {};
+    const rate = Number.isFinite(Number(o.rate)) && o.rate !== null && o.rate !== "" ? Number(o.rate) : def.rate;
+    return { rate, split: o.split === "each" || o.split === "shared" ? o.split : def.split };
+  }
+  function staffList(d) {
+    if (Array.isArray(d.staff)) return d.staff;
+    return (Array.isArray(d.commentators) ? d.commentators : []).map((c) => ({ ...c, role: "commentator" }));
+  }
+  function crewOf(d, m, k) {
+    const ids = m.crew && Array.isArray(m.crew[k]) ? m.crew[k] : k === "commentator" && Array.isArray(m.commentators) ? m.commentators : [];
+    const known = new Set(staffList(d).map((x) => x.id));
+    return ids.filter((id, i) => id && known.has(id) && ids.indexOf(id) === i);
+  }
+  function matchPay(d, m) {
+    const don = Number(m.donations) || 0, played = m.status === "played", rows = [];
+    for (const r of STAFF_ROLES) {
+      const ids = crewOf(d, m, r.key), pr = payRole(d, r.key);
+      for (const id of ids) rows.push({ staffId: id, role: r.key, rate: pr.split === "shared" ? pr.rate / ids.length : pr.rate, amount: played ? don * pr.rate / 100 / (pr.split === "shared" ? ids.length : 1) : 0, planned: !played });
+    }
+    return rows;
+  }
+  function financeSummary(d) {
+    const people = staffList(d).map((x) => ({ x, matches: /* @__PURE__ */ new Set(), upcoming: /* @__PURE__ */ new Set(), shifts: 0, earned: 0 }));
+    const byId = Object.fromEntries(people.map((p) => [p.x.id, p]));
+    const roles = Object.fromEntries(STAFF_ROLES.map((r) => [r.key, { shifts: 0, earned: 0 }]));
+    let donations = 0, accrued = 0;
+    const matches = d.matches.map((m) => {
+      const pay = matchPay(d, m), don = Number(m.donations) || 0, out = pay.reduce((a, r) => a + r.amount, 0);
+      if (m.status === "played") donations += don;
+      accrued += out;
+      for (const r of pay) {
+        const p = byId[r.staffId];
+        if (!p) continue;
+        if (r.planned) p.upcoming.add(m.id);
+        else { p.matches.add(m.id); p.shifts++; p.earned += r.amount; roles[r.role].shifts++; roles[r.role].earned += r.amount; }
+      }
+      return { m, pay, don, out, rest: don - out };
+    });
+    return { people: people.map((p) => ({ ...p, games: p.matches.size, upcomingCount: p.upcoming.size, paid: Number(p.x.paid) || 0, due: p.earned - (Number(p.x.paid) || 0) })), roles, matches, donations, accrued, rest: donations - accrued };
+  }
+  function csvDownload(name, rows) {
+    const cell = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + rows.map((r) => r.map(cell).join(";")).join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2e3);
+  }
+  function newAccessCode() {
+    const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", b = crypto.getRandomValues(new Uint8Array(10));
+    return Array.from(b, (x) => abc[x % abc.length]).join("").replace(/^(.{5})/, "$1-");
+  }
+  async function sha256hex(v) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+    return Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  var normCode = (c) => String(c || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   var DRAFT_URL = "https://khxpiozxjlezgkkmlctn.supabase.co";
   var DRAFT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoeHBpb3p4amxlemdra21sY3RuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5NjM5MjgsImV4cCI6MjEwNzUzOTkyOH0.w6JeTjcyLNAaGgziZC6rnuUivwwvvAow8uuhdEdqxno";
   var draftPoolCache = null;
@@ -13369,13 +13437,15 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
     return part.length === 1 ? part[0].id : "";
   }
   function Home() {
-    const [data, setData] = (0, import_react4.useState)(initial), [version, setVersion] = (0, import_react4.useState)(0), [ready, setReady] = (0, import_react4.useState)(false), [admin2, setAdmin] = (0, import_react4.useState)(false), [dirty, setDirty] = (0, import_react4.useState)(false), [busy, setBusy] = (0, import_react4.useState)(false), [error, setError] = (0, import_react4.useState)(""), [tab, setTab] = (0, import_react4.useState)("bracket"), [code, setCode] = (0, import_react4.useState)(""), [teamId, setTeamId] = (0, import_react4.useState)(""), [matchId, setMatchId] = (0, import_react4.useState)(""), [filter, setFilter] = (0, import_react4.useState)("all"), [groupFilter, setGroupFilter] = (0, import_react4.useState)("all"), [query, setQuery] = (0, import_react4.useState)(""), [editor, setEditor] = (0, import_react4.useState)("teams"), [editTeam, setEditTeam] = (0, import_react4.useState)("t1"), [editMatch, setEditMatch] = (0, import_react4.useState)(""), [catalog, setCatalog] = (0, import_react4.useState)([]), [cardQuery, setCardQuery] = (0, import_react4.useState)(""), [draft, setDraft] = (0, import_react4.useState)(null), [draftMap, setDraftMap] = (0, import_react4.useState)({}), [draftBusy, setDraftBusy] = (0, import_react4.useState)(false), [draftMsg, setDraftMsg] = (0, import_react4.useState)(""), [ptSort, setPtSort] = (0, import_react4.useState)({});
+    const [data, setData] = (0, import_react4.useState)(initial), [version, setVersion] = (0, import_react4.useState)(0), [ready, setReady] = (0, import_react4.useState)(false), [admin2, setAdmin] = (0, import_react4.useState)(false), [dirty, setDirty] = (0, import_react4.useState)(false), [busy, setBusy] = (0, import_react4.useState)(false), [error, setError] = (0, import_react4.useState)(""), [tab, setTab] = (0, import_react4.useState)("bracket"), [code, setCode] = (0, import_react4.useState)(""), [teamId, setTeamId] = (0, import_react4.useState)(""), [matchId, setMatchId] = (0, import_react4.useState)(""), [filter, setFilter] = (0, import_react4.useState)("all"), [groupFilter, setGroupFilter] = (0, import_react4.useState)("all"), [query, setQuery] = (0, import_react4.useState)(""), [editor, setEditor] = (0, import_react4.useState)("teams"), [editTeam, setEditTeam] = (0, import_react4.useState)("t1"), [editMatch, setEditMatch] = (0, import_react4.useState)(""), [catalog, setCatalog] = (0, import_react4.useState)([]), [cardQuery, setCardQuery] = (0, import_react4.useState)(""), [draft, setDraft] = (0, import_react4.useState)(null), [draftMap, setDraftMap] = (0, import_react4.useState)({}), [draftBusy, setDraftBusy] = (0, import_react4.useState)(false), [draftMsg, setDraftMsg] = (0, import_react4.useState)(""), [ptSort, setPtSort] = (0, import_react4.useState)({}), [newCom, setNewCom] = (0, import_react4.useState)({ name: "", link: "", telegram: "", role: "commentator" }), [issued, setIssued] = (0, import_react4.useState)(null), [role, setRole] = (0, import_react4.useState)(null), [staffId, setStaffId] = (0, import_react4.useState)("");
     async function reload() {
       try {
         const x = await api("state");
         setData(orientData(x.data));
         setVersion(x.version);
         setAdmin(x.admin);
+        setRole(x.role || null);
+        setStaffId(x.staffId || "");
         setDirty(false);
         setReady(true);
       } catch (e) {
@@ -13395,6 +13465,8 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
           setData(orientData(x.data));
           setVersion(x.version);
           setAdmin(x.admin);
+          setRole(x.role || null);
+          setStaffId(x.staffId || "");
         }).catch(() => {
         });
       }, 15e3);
@@ -13508,6 +13580,36 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { className: "points", children: r.pts }) })
       ] }, r.team.id)) })
     ] }) });
+    const staff = () => staffList(data);
+    const person = (id) => staff().find((x) => x.id === id);
+    const currency = () => data.currency || "₸";
+    const money = (v) => (Math.round((Number(v) || 0) * 100) / 100).toLocaleString("ru-RU") + " " + currency();
+    const matchComs = (m) => crewOf(data, m, "commentator").map(person).filter(Boolean);
+    const comNames = (m) => matchComs(m).map((c) => c.name).join(", ");
+    const matchLabel = (m) => m.stage === "group" ? "Группа " + m.group : ROUND_NAMES[data.ties.find((t) => t.id === m.tie)?.round || 0] + " · матч " + m.leg;
+    const matchTitle = (m) => { const [ht, at] = matchTeams(data, m); return (team(ht)?.name || "TBD") + " — " + (team(at)?.name || "TBD"); };
+    const canEditMatches = () => admin2 || role === "analyst";
+    function exportStats() {
+      csvDownload("piala-player-stats.csv", [["Игрок", "Версия", "Команда", "Позиция", "Рейтинг", "Матчи", "Голы", "Ассисты", "Г+П", "Сухие", "Оценка", "Оценка с корр."], ...stats.map((p) => [p.name, p.version, p.team.name, p.position, p.rating, p.games, p.goals, p.assists, p.goals + p.assists, p.position === "GK" ? p.cs : "", p.average ?? "", p.adjusted ?? ""])]);
+    }
+    function exportMatches() {
+      csvDownload("piala-matches.csv", [["ID", "Стадия", "Дата (UTC)", "Хозяева", "Гости", "Статус", "Голы х", "Голы г", "xG х", "xG г", "Пен. х", "Пен. г", "Комментаторы", "Аналитики"], ...data.matches.map((m) => { const [ht, at] = matchTeams(data, m); return [m.id, matchLabel(m), m.date || "", team(ht)?.name || "", team(at)?.name || "", m.status === "played" ? "Завершён" : "Предстоящий", m.hg ?? "", m.ag ?? "", m.hx ?? "", m.ax ?? "", m.hp ?? "", m.ap ?? "", comNames(m), crewOf(data, m, "analyst").map((id) => person(id)?.name).join(", ")]; })]);
+    }
+    function exportTables() {
+      const rows = [["Группа", "Место", "Команда", "И", "В", "Н", "П", "ЗМ", "ПМ", "РМ", "Очки"]];
+      for (const g of GROUPS) standings(data, g).forEach((r, i) => rows.push([g, i + 1, r.team.name, r.played, r.w, r.d, r.l, r.gf, r.ga, r.gd, r.pts]));
+      csvDownload("piala-group-tables.csv", rows);
+    }
+    function exportFinance() {
+      const f = financeSummary(data);
+      csvDownload("piala-finance.csv", [["Человек", "Telegram", "Основная роль", "Матчей", "Смен", "Начислено", "Выплачено", "К выплате"], ...f.people.map((p) => [p.x.name, p.x.telegram || "", roleLabel(p.x.role), p.games, p.shifts, Math.round(p.earned * 100) / 100, p.paid, Math.round(p.due * 100) / 100]), [], ["Матч", "Дата (UTC)", "Статус", "Донаты", "Выплаты команде", "Остаток"], ...f.matches.filter((r) => r.don || r.pay.length).map((r) => [matchTitle(r.m) + " · " + matchLabel(r.m), r.m.date || "", r.m.status === "played" ? "Завершён" : "План", r.don, Math.round(r.out * 100) / 100, Math.round(r.rest * 100) / 100])]);
+    }
+    const exportBar = (withFinance) => import_react4.createElement("section", { className: "panel form-panel export-bar" },
+      import_react4.createElement("span", null, "Скачать данные в таблицах (CSV, открывается в Excel и Google Таблицах):"),
+      import_react4.createElement("button", { className: "button secondary", onClick: exportStats }, "Личная статистика"),
+      import_react4.createElement("button", { className: "button secondary", onClick: exportMatches }, "Матчи"),
+      import_react4.createElement("button", { className: "button secondary", onClick: exportTables }, "Таблицы групп"),
+      withFinance ? import_react4.createElement("button", { className: "button secondary", onClick: exportFinance }, "Финансы") : null);
     function upcomingTable() {
       const h = import_react4.createElement;
       const nowMs = Date.now() - 3 * 3600 * 1e3;
@@ -13518,10 +13620,10 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
       return h("section", { className: "panel upcoming" },
         h("div", { className: "panel-head" }, h("h3", null, "Ближайшие матчи"), h("span", null, list.length ? list.length + " в расписании · ваше время (" + viewerOffset() + ")" : "расписание")),
         list.length ? h("div", { className: "table-scroll" }, h("table", { className: "upcoming-table" },
-          h("thead", null, h("tr", null, ["Дата", "Время", "Стадия", "Хозяева", "", "Гости"].map((x, i) => h("th", { key: i }, x)))),
+          h("thead", null, h("tr", null, ["Дата", "Время", "Стадия", "Хозяева", "", "Гости", "Комментаторы"].map((x, i) => h("th", { key: i }, x)))),
           h("tbody", null, list.map((m) => { const [ht, at] = matchTeams(data, m); const d = new Date(m.date); return h("tr", { key: m.id, onClick: () => { setMatchId(m.id); setTab("matches"); } },
             h("td", { className: "up-date" }, fD.format(d)), h("td", { className: "up-time" }, fT.format(d)), h("td", { className: "up-stage" }, stage(m)),
-            h("td", null, side(ht, false)), h("td", { className: "up-vs" }, "vs"), h("td", null, side(at, true))); })))) :
+            h("td", null, side(ht, false)), h("td", { className: "up-vs" }, "vs"), h("td", null, side(at, true)), h("td", { className: "up-com" }, comNames(m) || "—")); })))) :
           h("div", { className: "empty" }, "Даты ближайших матчей пока не назначены. Их задаёт организатор в разделе «Управление → Матчи и протоколы»."));
     }
     function matchCard(m) {
@@ -13545,7 +13647,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("b", { children: m.status === "played" ? m.ag : "\u2014" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "match-bottom", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: m.status === "played" ? time(m.date) : "\u041F\u0440\u0435\u0434\u0441\u0442\u043E\u044F\u0449\u0438\u0439 \u043C\u0430\u0442\u0447" }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: (m.status === "played" ? time(m.date) : "\u041F\u0440\u0435\u0434\u0441\u0442\u043E\u044F\u0449\u0438\u0439 \u043C\u0430\u0442\u0447") + (comNames(m) ? " · 🎙 " + comNames(m) : "") }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 15 })
         ] })
       ] }, m.id);
@@ -13725,6 +13827,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: m.stage === "group" ? "\u0413\u0440\u0443\u043F\u043F\u0430 " + m.group : ROUND_NAMES[data.ties.find((t) => t.id === m.tie)?.round || 0] + " \xB7 \u043C\u0430\u0442\u0447 " + m.leg }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: time(m.date) })
         ] }),
+        matchComs(m).length ? import_react4.createElement("div", { className: "com-line" }, import_react4.createElement("span", null, matchComs(m).length > 1 ? "Комментаторы" : "Комментатор"), import_react4.createElement("strong", null, comNames(m))) : null,
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "scoreboard", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { onClick: () => h && openTeam(h), children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mark, { team: team(h) }),
@@ -13943,6 +14046,107 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
       setDraftMsg(problem ? "Составы подставлены, но сохранить пока нельзя: " + problem + ". Проверьте ручные составы у несопоставленных команд." : "Подставлено: " + teamsDone + " команд, " + playersDone + " карточек. Нажмите «Сохранить» вверху, чтобы все увидели составы.");
       setError("");
     }
+    function adminFinance() {
+      const h = import_react4.createElement, f = financeSummary(data), list = staff();
+      const editStaff = (fn) => change((d) => { d.staff = clone(staffList(d)); fn(d.staff, d); delete d.commentators; for (const m of d.matches) if (m.commentators) { m.crew = { ...(m.crew || {}), commentator: m.crew && m.crew.commentator || m.commentators }; delete m.commentators; } });
+      const addPerson = () => {
+        const name = newCom.name.trim();
+        if (!name) return setError("Введите имя и фамилию");
+        if (list.some((x) => x.name.trim().toLowerCase() === name.toLowerCase())) return setError("Такой человек уже есть");
+        editStaff((st) => st.push({ id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, telegram: newCom.telegram.trim(), link: newCom.link.trim(), role: newCom.role || "commentator", paid: 0, codeHash: "" }));
+        setNewCom({ name: "", link: "", telegram: "", role: newCom.role });
+        setError("");
+      };
+      const setP = (id, patch) => editStaff((st) => Object.assign(st.find((x) => x.id === id), patch));
+      const delP = (x) => {
+        const used = data.matches.filter((m) => STAFF_ROLES.some((r) => crewOf(data, m, r.key).includes(x.id))).length;
+        if (!confirm("Удалить " + x.name + "?" + (used ? "\nЧеловек будет снят с " + used + " матч(ей), его начисления пропадут." : ""))) return;
+        editStaff((st, d) => { st.splice(st.findIndex((y) => y.id === x.id), 1); for (const m of d.matches) if (m.crew) for (const k of Object.keys(m.crew)) m.crew[k] = (m.crew[k] || []).filter((id) => id !== x.id); });
+      };
+      const genCode = async (x) => {
+        if (x.codeHash && !confirm("У " + x.name + " уже есть код. Выдать новый? Старый перестанет работать.")) return;
+        const code = newAccessCode(), hash = await sha256hex(normCode(code));
+        setP(x.id, { codeHash: hash });
+        setIssued({ id: x.id, name: x.name, code });
+      };
+      const setRate = (k, patch) => change((d) => { d.payRoles = { ...(d.payRoles || {}) }; d.payRoles[k] = { ...payRole(d, k), ...patch }; });
+      const tile = (label, value, accent) => h("div", { className: "fin-tile" + (accent ? " accent" : "") }, h("span", null, label), h("strong", null, value));
+      return h(import_react4.Fragment, null,
+        h("p", { className: "note" }, "Команда турнира, ставки и все деньги. Люди назначаются на матч в «Матчи и протоколы» (блок «Команда матча и донаты»). Деньги начисляются только за завершённые матчи. Дизайнеры, администраторы и СММ сюда не входят."),
+        h("div", { className: "fin-tiles" }, tile("Всего донатов", money(f.donations)), tile("Начислено команде", money(f.accrued)), tile("Выплачено", money(f.people.reduce((a, p) => a + p.paid, 0))), tile("Осталось выплатить", money(f.people.reduce((a, p) => a + Math.max(0, p.due), 0)), true), tile("Остаток организатору", money(f.rest))),
+        h("section", { className: "panel" },
+          h("div", { className: "panel-head" }, h("h3", null, "Роли и ставки"), h("span", null, "процент от донатов одного матча")),
+          h("div", { className: "table-scroll" }, h("table", { className: "com-table" },
+            h("thead", null, h("tr", null, ["Роль", "Ставка, %", "Как считается", "Макс. на матч", "Смен", "Начислено"].map((x, i) => h("th", { key: i }, x)))),
+            h("tbody", null, STAFF_ROLES.map((r) => { const pr = payRole(data, r.key); return h("tr", { key: r.key },
+              h("td", null, h("strong", null, r.label)),
+              h("td", null, h("input", { type: "number", min: 0, max: 100, step: 0.5, value: pr.rate, style: { width: 90 }, onChange: (e) => setRate(r.key, { rate: Math.min(100, Math.max(0, Number(e.target.value) || 0)) }) })),
+              h("td", null, h("select", { value: pr.split, onChange: (e) => setRate(r.key, { split: e.target.value }) }, h("option", { value: "each" }, "каждому человеку"), h("option", { value: "shared" }, "делится поровну"))),
+              h("td", { className: "num" }, r.max), h("td", { className: "num" }, f.roles[r.key].shifts), h("td", { className: "num" }, money(f.roles[r.key].earned))); })))),
+          h("div", { className: "form-grid", style: { padding: "0 20px 18px" } }, h("label", null, "Валюта", h("input", { value: currency(), maxLength: 6, onChange: (e) => change((d) => { d.currency = e.target.value.trim() || "₸"; }) })))),
+        h("section", { className: "panel form-panel" },
+          h("div", { className: "panel-head", style: { margin: "-20px -20px 16px" } }, h("h3", null, "Добавить человека")),
+          h("div", { className: "form-grid" },
+            h("label", null, "Имя и фамилия", h("input", { value: newCom.name, placeholder: "Иван Петров", onChange: (e) => setNewCom({ ...newCom, name: e.target.value }), onKeyDown: (e) => e.key === "Enter" && addPerson() })),
+            h("label", null, "Основная роль", h("select", { value: newCom.role || "commentator", onChange: (e) => setNewCom({ ...newCom, role: e.target.value }) }, STAFF_ROLES.map((r) => h("option", { key: r.key, value: r.key }, r.label)))),
+            h("label", null, "Telegram", h("input", { value: newCom.telegram || "", placeholder: "@nick", onChange: (e) => setNewCom({ ...newCom, telegram: e.target.value }) })),
+            h("label", null, "Ссылка на профиль", h("input", { value: newCom.link, placeholder: "https://…", onChange: (e) => setNewCom({ ...newCom, link: e.target.value }), onKeyDown: (e) => e.key === "Enter" && addPerson() }))),
+          h("button", { className: "button", onClick: addPerson }, "Добавить")),
+        issued && h("section", { className: "panel form-panel code-box" },
+          h("div", null, h("span", null, "Код доступа для " + issued.name), h("code", null, issued.code), h("small", null, "Скопируйте и отправьте человеку сейчас — позже код не будет показан. Код заработает после нажатия «Сохранить».")),
+          h("div", { className: "code-actions" }, h("button", { className: "button secondary", onClick: () => navigator.clipboard?.writeText(issued.code) }, "Скопировать"), h("button", { className: "button secondary", onClick: () => setIssued(null) }, "Скрыть"))),
+        h("section", { className: "panel" },
+          h("div", { className: "panel-head" }, h("h3", null, "Команда организаторов и выплаты"), h("span", null, list.length + " чел.")),
+          list.length ? h("div", { className: "table-scroll" }, h("table", { className: "com-table staff-table" },
+            h("thead", null, h("tr", null, ["Имя и фамилия", "Роль", "Telegram / профиль", "Матчей", "Смен", "План", "Начислено", "Выплачено", "К выплате", "Код входа", ""].map((x, i) => h("th", { key: i }, x)))),
+            h("tbody", null, f.people.map((p) => h("tr", { key: p.x.id },
+              h("td", null, h("input", { value: p.x.name, onChange: (e) => setP(p.x.id, { name: e.target.value }) })),
+              h("td", null, h("select", { value: p.x.role || "commentator", onChange: (e) => setP(p.x.id, { role: e.target.value }) }, STAFF_ROLES.map((r) => h("option", { key: r.key, value: r.key }, r.label)))),
+              h("td", null, h("input", { value: p.x.telegram || "", placeholder: "@nick", onChange: (e) => setP(p.x.id, { telegram: e.target.value }) }), h("input", { value: p.x.link || "", placeholder: "ссылка", style: { marginTop: 4 }, onChange: (e) => setP(p.x.id, { link: e.target.value }) })),
+              h("td", { className: "num" }, p.games), h("td", { className: "num" }, p.shifts), h("td", { className: "num muted" }, p.upcomingCount || "—"),
+              h("td", { className: "num" }, money(p.earned)),
+              h("td", null, h("input", { type: "number", min: 0, value: p.x.paid || 0, style: { width: 100 }, onChange: (e) => setP(p.x.id, { paid: Math.max(0, Number(e.target.value) || 0) }) })),
+              h("td", { className: "num strong" + (p.due > 0.009 ? " due" : "") }, money(p.due)),
+              h("td", null, h("button", { className: "text-button", onClick: () => genCode(p.x) }, p.x.codeHash ? "Новый код" : "Создать код"), p.x.codeHash ? h("small", { className: "code-ok" }, "✓ есть") : null),
+              h("td", null, h("button", { className: "text-button", onClick: () => delP(p.x) }, "Удалить"))))))) :
+            h("div", { className: "empty" }, "Команда пока пустая.")),
+        h("section", { className: "panel" },
+          h("div", { className: "panel-head" }, h("h3", null, "Матчи и донаты"), h("span", null, "клик — открыть матч в редакторе")),
+          (() => { const rows = f.matches.filter((r) => r.don || r.pay.length).sort((a, b) => Date.parse(a.m.date || 0) - Date.parse(b.m.date || 0)); return rows.length ? h("div", { className: "table-scroll" }, h("table", { className: "com-table" },
+            h("thead", null, h("tr", null, ["Матч", "Дата", "Статус", "Команда матча", "Донаты", "Выплаты", "Остаток"].map((x, i) => h("th", { key: i }, x)))),
+            h("tbody", null, rows.map((r) => h("tr", { key: r.m.id, style: { cursor: "pointer" }, onClick: () => { setEditMatch(r.m.id); setEditor("matches"); } },
+              h("td", null, h("strong", null, matchTitle(r.m)), h("small", { style: { display: "block", color: "var(--muted)" } }, matchLabel(r.m))),
+              h("td", null, r.m.date ? time(r.m.date) : "—"), h("td", null, r.m.status === "played" ? "Завершён" : "План"),
+              h("td", { style: { fontSize: 11 } }, r.pay.map((x) => (person(x.staffId)?.name || "?") + " · " + roleLabel(x.role).split(" ")[0].toLowerCase()).join(", ") || "—"),
+              h("td", { className: "num" }, money(r.don)), h("td", { className: "num" }, money(r.out)), h("td", { className: "num" }, money(r.rest))))))) : h("div", { className: "empty" }, "Пока нет матчей с донатами или назначенной командой."); })()),
+        exportBar(true));
+    }
+    function staffCabinet() {
+      const h = import_react4.createElement, me = person(staffId);
+      if (!me) return h("div", { className: "empty" }, "Профиль не найден. Обратитесь к главному организатору.");
+      const f = financeSummary(data), mine = f.people.find((p) => p.x.id === me.id);
+      const myMatches = data.matches.map((m) => ({ m, pay: matchPay(data, m).filter((r) => r.staffId === me.id) })).filter((x) => x.pay.length);
+      const upcoming = myMatches.filter((x) => x.m.status !== "played").sort((a, b) => (Date.parse(a.m.date) || 9e15) - (Date.parse(b.m.date) || 9e15));
+      const done = myMatches.filter((x) => x.m.status === "played").sort((a, b) => (Date.parse(b.m.date) || 0) - (Date.parse(a.m.date) || 0));
+      const roles = (x) => x.pay.map((r) => roleLabel(r.role) + " · " + (Math.round(r.rate * 100) / 100) + "%").join(", ");
+      const mates = (x) => STAFF_ROLES.flatMap((r) => crewOf(data, x.m, r.key).filter((id) => id !== me.id).map((id) => person(id)?.name)).filter(Boolean).join(", ") || "—";
+      const tile = (label, value, accent) => h("div", { className: "fin-tile" + (accent ? " accent" : "") }, h("span", null, label), h("strong", null, value));
+      const pr = payRole(data, me.role);
+      return h(import_react4.Fragment, null,
+        h("section", { className: "panel form-panel cab-head" },
+          h("div", null, h("span", { className: "eyebrow" }, "ЛИЧНЫЙ КАБИНЕТ"), h("h2", null, me.name), h("p", null, roleLabel(me.role) + " · ставка " + pr.rate + "% от донатов матча" + (pr.split === "each" ? " каждому" : ", делится поровну между работавшими")))),
+        h("div", { className: "fin-tiles" }, tile("Отработано матчей", mine?.games || 0), tile("Предстоит", upcoming.length), tile("Заработано", money(mine?.earned)), tile("Выплачено", money(mine?.paid)), tile("К выплате", money(mine?.due), true)),
+        h("section", { className: "panel" },
+          h("div", { className: "panel-head" }, h("h3", null, "Предстоящие матчи"), h("span", null, "здесь нужно работать · ваше время (" + viewerOffset() + ")")),
+          upcoming.length ? h("div", { className: "table-scroll" }, h("table", { className: "com-table" },
+            h("thead", null, h("tr", null, ["Дата и время", "Матч", "Стадия", "Ваша роль", "С вами работают"].map((x, i) => h("th", { key: i }, x)))),
+            h("tbody", null, upcoming.map((x) => h("tr", { key: x.m.id }, h("td", { className: "num strong" }, x.m.date ? time(x.m.date) : "Дата уточняется"), h("td", null, h("strong", null, matchTitle(x.m))), h("td", null, matchLabel(x.m)), h("td", null, roles(x)), h("td", null, mates(x))))))) : h("div", { className: "empty" }, "На предстоящие матчи вас пока не назначили.")),
+        h("section", { className: "panel" },
+          h("div", { className: "panel-head" }, h("h3", null, "Завершённые матчи"), h("span", null, done.length + " матч(ей)")),
+          done.length ? h("div", { className: "table-scroll" }, h("table", { className: "com-table" },
+            h("thead", null, h("tr", null, ["Дата", "Матч", "Счёт", "Ваша роль", "Донаты матча", "Ваш заработок"].map((x, i) => h("th", { key: i }, x)))),
+            h("tbody", null, done.map((x) => h("tr", { key: x.m.id }, h("td", null, x.m.date ? time(x.m.date) : "—"), h("td", null, h("strong", null, matchTitle(x.m)), h("small", { style: { display: "block", color: "var(--muted)" } }, matchLabel(x.m))), h("td", { className: "num" }, x.m.hg + " : " + x.m.ag), h("td", null, roles(x)), h("td", { className: "num" }, money(x.m.donations)), h("td", { className: "num strong due" }, money(x.pay.reduce((a, r) => a + r.amount, 0)))))))) : h("div", { className: "empty" }, "Завершённых матчей пока нет.")));
+    }
     function adminDraft() {
       const h = import_react4.createElement;
       const linkedTeams = Object.values(draftMap).filter(Boolean);
@@ -14138,6 +14342,29 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
             if (confirm("\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u0441\u0447\u0451\u0442, xG \u0438 \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B \u044D\u0442\u043E\u0433\u043E \u043C\u0430\u0442\u0447\u0430?")) patchMatch(m.id, { status: "scheduled", hg: null, ag: null, hx: null, ax: null, hp: null, ap: null, homeLines: [], awayLines: [], homeOwn: 0, awayOwn: 0 });
           }, children: "\u041E\u0447\u0438\u0441\u0442\u0438\u0442\u044C \u0440\u0435\u0437\u0443\u043B\u044C\u0442\u0430\u0442" })
         ] }),
+        admin2 && (() => {
+          const h = import_react4.createElement, list = staff(), d = Number(m.donations) || 0, pay = matchPay(data, m), out = pay.reduce((a, r) => a + (r.planned ? d * r.rate / 100 : r.amount), 0);
+          const setCrew = (k, i, v) => {
+            const cur = crewOf(data, m, k), next = [...cur];
+            next[i] = v;
+            const clean = next.filter((x, j) => x && next.indexOf(x) === j);
+            const crew = { ...(m.crew || {}) };
+            for (const r of STAFF_ROLES) if (!crew[r.key]) crew[r.key] = crewOf(data, m, r.key);
+            crew[k] = clean;
+            patchMatch(m.id, { crew, commentators: void 0 });
+          };
+          return h("section", { className: "panel form-panel" },
+            h("div", { className: "panel-head", style: { margin: "-20px -20px 16px" } }, h("h3", null, "Команда матча и донаты"), h("span", null, "видно только главному организатору")),
+            list.length ? null : h("p", { className: "note" }, "Сначала добавьте людей во вкладке «Команда и деньги»."),
+            STAFF_ROLES.map((r) => { const ids = crewOf(data, m, r.key), pr = payRole(data, r.key); return h("div", { key: r.key, className: "crew-row" },
+              h("b", null, r.label, h("small", null, pr.rate + "% " + (pr.split === "each" ? "каждому" : "на всех"))),
+              Array.from({ length: r.max }, (_, i) => h("select", { key: i, value: ids[i] || "", disabled: i > 0 && !ids[i - 1], onChange: (e) => setCrew(r.key, i, e.target.value) },
+                h("option", { value: "" }, "— нет —"),
+                [...list].sort((a, b) => (b.role === r.key) - (a.role === r.key) || a.name.localeCompare(b.name)).map((x) => h("option", { key: x.id, value: x.id, disabled: ids.includes(x.id) && ids[i] !== x.id }, x.name + (x.role !== r.key ? " (" + roleLabel(x.role) + ")" : "")))))); }),
+            h("div", { className: "form-grid", style: { marginTop: 14 } },
+              h("label", null, "Получено донатов за матч, " + currency(), h("input", { type: "number", min: 0, step: 1, value: m.donations ?? "", onChange: (e) => patchMatch(m.id, { donations: e.target.value === "" ? null : Math.max(0, Number(e.target.value)) }) }))),
+            h("p", { className: "note" }, d ? (m.status === "played" ? "Начислено команде: " : "Будет начислено после завершения матча: ") + money(out) + " — " + pay.map((r) => (person(r.staffId)?.name || "?") + " " + money(r.planned ? d * r.rate / 100 : r.amount)).join(", ") + ". Остаток: " + money(d - out) + "." + (out > d ? " ⚠ Выплаты больше донатов — проверьте ставки." : "") : "Введите сумму донатов — выплаты посчитаются по ставкам ролей. Деньги начисляются, когда матч отмечен «Завершён»."));
+        })(),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel two-columns", children: [
           lineRows("home", th),
           lineRows("away", ta)
@@ -14161,7 +14388,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "header-actions", children: [
           /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "timezone", title: viewerZone(), children: "Ваше время · " + viewerOffset() }),
-          admin2 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "button secondary small", onClick: async () => {
+          admin2 || role ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "button secondary small", onClick: async () => {
             if (dirty && !confirm("\u0412\u044B\u0439\u0442\u0438 \u0438 \u043F\u043E\u0442\u0435\u0440\u044F\u0442\u044C \u043D\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F?")) return;
             await api("logout", {});
             await reload();
@@ -14447,7 +14674,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 16 })
               ] })
             ] }, t.id)) })),
-            tab === "admin" && (!admin2 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel login-panel", children: [
+            tab === "admin" && (!admin2 && role && role !== "analyst" ? staffCabinet() : !admin2 && !role ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel login-panel", children: [
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "eyebrow", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShieldCheck, { size: 18 }),
                 " \u0414\u041E\u0421\u0422\u0423\u041F \u041E\u0420\u0413\u0410\u041D\u0418\u0417\u0410\u0422\u041E\u0420\u0410"
@@ -14459,7 +14686,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
                 setBusy(true);
                 try {
                   await api("login", { code });
-                  setAdmin(true);
+                  await reload();
                   setCode("");
                   setError("");
                 } catch (e2) {
@@ -14468,17 +14695,20 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
                   setBusy(false);
                 }
               }, children: [
-                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", value: code, onChange: (e) => setCode(e.target.value), placeholder: "\u041A\u043E\u0434 \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0442\u043E\u0440\u0430", "aria-label": "\u041A\u043E\u0434 \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0442\u043E\u0440\u0430", required: true }),
+                /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { type: "password", value: code, onChange: (e) => setCode(e.target.value), placeholder: "Ваш код доступа", "aria-label": "\u041A\u043E\u0434 \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0442\u043E\u0440\u0430", required: true }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { className: "button", disabled: busy, children: [
                   "\u0412\u043E\u0439\u0442\u0438 ",
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { size: 16 })
                 ] })
               ] })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+              !admin2 && staffCabinet(),
+              !admin2 && exportBar(false),
+              !admin2 && import_react4.createElement("h3", { className: "cab-sub" }, "Матчи и протоколы — редактирование"),
               /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "admin-save", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: dirty ? "unsaved" : "saved", children: dirty ? "\u0415\u0441\u0442\u044C \u043D\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F" : "\u0412\u0441\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F \u0441\u043E\u0445\u0440\u0430\u043D\u0435\u043D\u044B" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "button secondary", onClick: backup, children: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u043A\u043E\u043F\u0438\u044E" }),
+                  admin2 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "button secondary", onClick: backup, children: "\u0421\u043A\u0430\u0447\u0430\u0442\u044C \u043A\u043E\u043F\u0438\u044E" }),
                   /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: "button secondary", onClick: () => {
                     if (!dirty || confirm("\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C \u043D\u0435\u0441\u043E\u0445\u0440\u0430\u043D\u0451\u043D\u043D\u044B\u0435 \u0438\u0437\u043C\u0435\u043D\u0435\u043D\u0438\u044F?")) reload();
                   }, children: "\u041E\u0431\u043D\u043E\u0432\u0438\u0442\u044C \u0434\u0430\u043D\u043D\u044B\u0435" }),
@@ -14488,8 +14718,8 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
                   ] })
                 ] })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "editor-nav", children: [["teams", "\u041A\u043E\u043C\u0430\u043D\u0434\u044B \u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u044B"], ["groups", "\u0413\u0440\u0443\u043F\u043F\u044B"], ["matches", "\u041C\u0430\u0442\u0447\u0438 \u0438 \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u044B"], ["playoffs", "\u041F\u0430\u0440\u044B \u043F\u043B\u0435\u0439-\u043E\u0444\u0444"], ["settings", "\u041E\u0446\u0435\u043D\u043A\u0438"], ["draft", "Составы из драфта"]].map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: editor === v ? "active" : "", onClick: () => setEditor(v), children: l }, v)) }),
-              editor === "draft" ? adminDraft() : editor === "teams" ? adminTeams() : editor === "groups" ? adminGroups() : editor === "matches" ? adminMatches() : editor === "playoffs" ? adminPlayoffs() : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel form-panel", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "editor-nav", children: [["teams", "\u041A\u043E\u043C\u0430\u043D\u0434\u044B \u0438 \u0441\u043E\u0441\u0442\u0430\u0432\u044B"], ["groups", "\u0413\u0440\u0443\u043F\u043F\u044B"], ["matches", "\u041C\u0430\u0442\u0447\u0438 \u0438 \u043F\u0440\u043E\u0442\u043E\u043A\u043E\u043B\u044B"], ["playoffs", "\u041F\u0430\u0440\u044B \u043F\u043B\u0435\u0439-\u043E\u0444\u0444"], ["settings", "\u041E\u0446\u0435\u043D\u043A\u0438"], ["finance", "Команда и деньги"], ["draft", "Составы из драфта"]].filter(([v]) => admin2 || v === "matches").map(([v, l]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { className: editor === v ? "active" : "", onClick: () => setEditor(v), children: l }, v)) }),
+              !admin2 ? adminMatches() : editor === "finance" ? adminFinance() : editor === "draft" ? adminDraft() : editor === "teams" ? adminTeams() : editor === "groups" ? adminGroups() : editor === "matches" ? adminMatches() : editor === "playoffs" ? adminPlayoffs() : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", { className: "panel form-panel", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", { children: "\u041F\u043E\u0437\u0438\u0446\u0438\u043E\u043D\u043D\u044B\u0435 \u043F\u043E\u043F\u0440\u0430\u0432\u043A\u0438 \u043E\u0446\u0435\u043D\u043E\u043A" }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { className: "note", children: "\u0418\u0441\u0445\u043E\u0434\u043D\u044B\u0435 \u043E\u0446\u0435\u043D\u043A\u0438 \u043E\u0441\u0442\u0430\u044E\u0442\u0441\u044F \u0432\u0438\u0434\u043D\u044B. \u0421\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u043D\u044B\u0439 \u043F\u043E\u043A\u0430\u0437\u0430\u0442\u0435\u043B\u044C = \u0441\u0440\u0435\u0434\u043D\u044F\u044F \u043E\u0446\u0435\u043D\u043A\u0430 + \u043F\u043E\u043F\u0440\u0430\u0432\u043A\u0430, \u043D\u0435 \u0432\u044B\u0448\u0435 10. \u0417\u043D\u0430\u0447\u0435\u043D\u0438\u044F \u043C\u043E\u0436\u043D\u043E \u0443\u0442\u043E\u0447\u043D\u0438\u0442\u044C \u043F\u043E\u0441\u043B\u0435 \u043F\u0435\u0440\u0432\u044B\u0445 \u043C\u0430\u0442\u0447\u0435\u0439." }),
                 /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "form-grid", children: Object.entries(data.adjustment).map(([k, v]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", { children: [
@@ -14524,7 +14754,21 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
   var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqd3B4dHh3bHh0b250cG5namp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE5ODEyNDMsImV4cCI6MjEwNzU1NzI0M30.MU4k9UcxD0W7VlBLyCCCtI1SGOKF_dUq6NDKWUVhqEU";
   var realFetch = window.fetch.bind(window);
   var admin = false;
+  var session = null;
+  var SESSION_KEY = "piala-stats-session";
   var cache = null;
+  function findStaff(data, hash) {
+    return staffList(data || {}).find((x) => x.codeHash && x.codeHash === hash) || null;
+  }
+  async function restoreSession() {
+    if (admin || session) return;
+    let h = null;
+    try { h = localStorage.getItem(SESSION_KEY); } catch {}
+    if (!h) return;
+    if (h === "f271cc4e62d0369a48fd5130c0bbd931c56e12a346867839755b92db40b301ed") { admin = true; return; }
+    const st = cache && findStaff(cache.data, h);
+    if (st) session = { staffId: st.id, hash: h };
+  }
   var copy = (v) => JSON.parse(JSON.stringify(v));
   async function sb(path, opts = {}) {
     const headers = { apikey: SUPABASE_KEY, "Content-Type": "application/json", ...(opts.headers || {}) };
@@ -14564,18 +14808,46 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--ink)}t
     try {
       const url = typeof input === "string" ? input : input.url;
       if (url === "/cards.json") return response(cards_default);
-      if (url === "/api/state") return response({ ...await read(), admin });
+      if (url === "/api/state") {
+        const st = await read();
+        await restoreSession();
+        let role = admin ? "admin" : null, staffId = "";
+        if (!admin && session) {
+          const me = findStaff(st.data, session.hash);
+          if (me) { role = me.role || "commentator"; staffId = me.id; } else { session = null; try { localStorage.removeItem(SESSION_KEY); } catch {} }
+        }
+        return response({ ...st, admin, role, staffId });
+      }
       if (url === "/api/logout") {
         admin = false;
+        session = null;
+        try { localStorage.removeItem(SESSION_KEY); } catch {}
         return response({ ok: true });
       }
       if (url === "/api/login") {
         const { code } = JSON.parse(options.body);
-        const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(code).trim()));
-        const hash = Array.from(new Uint8Array(bytes), (x) => x.toString(16).padStart(2, "0")).join("");
-        if (hash !== "f271cc4e62d0369a48fd5130c0bbd931c56e12a346867839755b92db40b301ed") return response({ error: "\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0439 \u043A\u043E\u0434 \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0442\u043E\u0440\u0430" }, 401);
-        admin = true;
-        return response({ ok: true });
+        const hash = await sha256hex(String(code).trim());
+        if (hash === "f271cc4e62d0369a48fd5130c0bbd931c56e12a346867839755b92db40b301ed") {
+          admin = true;
+          session = null;
+          try { localStorage.setItem(SESSION_KEY, hash); } catch {}
+          return response({ ok: true, role: "admin" });
+        }
+        const st = await read(), staffHash = await sha256hex(normCode(code)), me = findStaff(st.data, staffHash);
+        if (!me) return response({ error: "Неверный код доступа" }, 401);
+        admin = false;
+        session = { staffId: me.id, hash: staffHash };
+        try { localStorage.setItem(SESSION_KEY, staffHash); } catch {}
+        return response({ ok: true, role: me.role });
+      }
+      if (!admin && url === "/api/save" && session) {
+        const cur = await read(), me = findStaff(cur.data, session.hash);
+        if (!me || me.role !== "analyst") return response({ error: "Сохранять изменения может только аналитик или главный организатор" }, 403);
+        const body = JSON.parse(options.body), merged = copy(cur.data), mine = new Map(body.data.matches.map((m) => [m.id, m]));
+        merged.matches = merged.matches.map((m) => { const x = mine.get(m.id); return x ? { ...x, donations: m.donations ?? null, crew: m.crew, commentators: m.commentators } : m; });
+        const error = validate(merged);
+        if (error) return response({ error }, 400);
+        return response({ version: await write({ data: merged, version: body.version }) });
       }
       if (!admin) return response({ error: "\u0412\u043E\u0439\u0434\u0438\u0442\u0435 \u043A\u0430\u043A \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0442\u043E\u0440" }, 401);
       if (url === "/api/image") {
